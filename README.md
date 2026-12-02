@@ -1,6 +1,6 @@
 # api-provider-demo
 
-Synthetic customer API with two versions. Version 2 replaces response field `name` with `full_name`, creating a deliberate breaking change. The provider MCP server is planned.
+Synthetic customer API with two versions. Version 2 demonstrates response-field rename, endpoint removal, a newly required request field, a response-type change, and a compatible endpoint addition. See the [versioned scenario catalog](docs/scenarios.md) for exact requests and expected contract changes. The provider MCP server is planned.
 
 Part of [API Contract Copilot](https://github.com/r-kovalenko/api-contract-copilot). Features and tasks are tracked in the shared GitHub Project and this repository's issues.
 
@@ -22,6 +22,12 @@ python -m uvicorn app.main:app --reload
 The health endpoint is `/health`.
 
 Versioned endpoints: `/v1/customers/1`, `/v2/customers/1`; only synthetic customer `1` exists. OpenAPI fixtures are in `contracts/`; migration context is in `docs/`. Regenerate fixtures from the repository root with `python -m scripts.export_contracts`. Tests verify fixture drift.
+
+The additional routes are customer `summary` (v1 only), `preferences` (both versions),
+`contact-preview` (POST in both versions), and `/v2/capabilities`. Contact previews
+validate synthetic requests without sending messages, storing data, or calling external services.
+Tests exercise both successful and deliberately incompatible requests and verify the
+corresponding required fields, types, and paths in the exported contracts.
 
 ## CI and delivery
 
