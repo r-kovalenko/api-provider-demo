@@ -29,6 +29,10 @@ validate synthetic requests without sending messages, storing data, or calling e
 Tests exercise both successful and deliberately incompatible requests and verify the
 corresponding required fields, types, and paths in the exported contracts.
 
+The [migration guide](docs/migration-v2.md) covers every case with stable source anchors.
+[Machine-readable cases](docs/migration-cases.json) are exercised against the API in CI;
+use their IDs when adding consumer fixtures.
+
 ## CI and delivery
 
 Pull requests run lint, formatting, pytest with coverage, and container build/smoke tests. Successful main-branch builds publish `ghcr.io/r-kovalenko/api-provider-demo:<commit-sha>`. No server deployment or paid model calls are configured. See [delivery details](https://github.com/r-kovalenko/api-contract-copilot/blob/main/docs/ci-cd.md).

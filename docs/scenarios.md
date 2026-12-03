@@ -56,7 +56,6 @@ engine or contact a live provider. To inspect deterministic comparison evidence,
 upload the fixtures as two versions in Copilot and compare v1 → v2, or use its pinned
 binary: `oasdiff changelog contracts/v1.json contracts/v2.json --format json`.
 
-This completes provider task #7's fixture/runtime scope. Detailed migration examples,
-source anchors and fixture-to-consumer mappings remain task #8. The existing
-`migration-v2.md` describes only the original name rename. MCP operations and
-transport remain #9/#10; no production customer data or credentials are needed.
+See [migration guidance](migration-v2.md) and its tested [case mappings](migration-cases.json)
+for all five scenarios, stable source anchors and the consumer handoff. MCP operations
+and transport remain #9/#10; no production customer data or credentials are needed.
