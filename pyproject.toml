@@ -11,6 +11,9 @@ dependencies = ["fastapi>=0.165.0,<1", "uvicorn>=0.55.0,<1", "httpx>=0.29.0,<1",
 [project.optional-dependencies]
 dev = ["pytest>=9.2.0,<10", "pytest-cov>=6,<8", "ruff>=0.17.6,<1"]
 
+[project.scripts]
+provider-mcp = "app.mcp_server:main"
+
 [tool.setuptools.packages.find]
 include = ["app*"]
 

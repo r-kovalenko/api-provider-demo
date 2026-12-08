@@ -11,7 +11,8 @@ from pydantic import BaseModel, ConfigDict, Field
 Version = Literal["v1", "v2"]
 API_VERSIONS = {"v1": "1.0.0", "v2": "2.0.0"}
 MAX_FIXTURE_BYTES = 1024 * 1024
-DEFAULT_ROOT = Path(__file__).resolve().parents[1]
+PACKAGE_ROOT = Path(__file__).resolve().parent / "fixtures"
+DEFAULT_ROOT = PACKAGE_ROOT if PACKAGE_ROOT.is_dir() else Path(__file__).resolve().parents[1]
 
 
 class MetadataError(ValueError):
