@@ -1,6 +1,6 @@
 # api-provider-demo
 
-Synthetic customer API with two versions. Version 2 demonstrates response-field rename, endpoint removal, a newly required request field, a response-type change, and a compatible endpoint addition. See the [versioned scenario catalog](docs/scenarios.md) for exact requests and expected contract changes. [Provider MCP metadata operations](docs/provider-mcp.md) expose versioned specifications, API versions, and changelogs through the Python SDK; process transport and container startup are planned in task #10.
+Synthetic customer API with two versions. Version 2 demonstrates response-field rename, endpoint removal, a newly required request field, a response-type change, and a compatible endpoint addition. See the [versioned scenario catalog](docs/scenarios.md) for exact requests and expected contract changes. [Provider MCP](docs/provider-mcp.md) exposes versioned specifications, API versions, and changelogs over local stdio, including packaged fixtures, a Compose service, and a synthetic protocol client.
 
 Part of [API Contract Copilot](https://github.com/r-kovalenko/api-contract-copilot). Features and tasks are tracked in the shared GitHub Project and this repository's issues.
 

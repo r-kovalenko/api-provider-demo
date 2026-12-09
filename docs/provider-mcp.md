@@ -27,11 +27,51 @@ python -m pytest tests/test_provider_mcp.py -q
 python -c "from app.mcp_server import call_metadata; from app.provider_metadata import ProviderMetadata; print(call_metadata(ProviderMetadata(), 'get_api_version', {'version': 'v2'}).model_dump_json(by_alias=True, indent=2))"
 ```
 
-The tests initialize a real SDK client/server pair over in-memory streams, discover
-schemas, and call every operation for both versions. No credentials, network
-services, or model providers are required. Process transport, startup commands,
-and container fixture packaging are the separate follow-up task #10. The existing
-HTTP service/container does not expose these MCP operations yet.
+The tests initialize real SDK client/server pairs over memory streams and subprocess
+stdio. No credentials, network services, or model providers are required.
+
+## Start the stdio server
+
+From the checkout, run `python -m app.mcp_server`. An MCP client must own its stdin
+and stdout; stdout contains only newline-delimited MCP protocol messages, and
+diagnostics go to stderr. It waits for the client's initialization handshake.
+For a synthetic client that starts, exercises and closes the process:
+
+```sh
+python scripts/smoke_provider_mcp.py
+```
+
+After installing the built wheel with `python -m pip install .`, clients may launch
+`provider-mcp` or `python -m app.mcp_server` from any directory. The wheel bundles
+only `contracts/v1.json`, `contracts/v2.json`, and `docs/changelog.md`, copied from
+the authoritative sources during build. Source references and fingerprints stay
+the same. CI installs the wheel outside the checkout and calls all operations.
+
+For Docker, build first and configure a stdio client with command `docker` and
+arguments `compose run --rm --no-deps -T provider-mcp`, using this checkout as its
+working directory:
+
+```sh
+docker compose build provider-mcp
+docker compose run --rm --no-deps -T provider-mcp
+# Synthetic client against the built image:
+docker build -t api-provider-demo .
+python scripts/smoke_provider_mcp.py --image api-provider-demo
+```
+
+Do not allocate a TTY: it corrupts the protocol stream. Compose disables networking,
+publishes no ports, runs as UID 10001, uses a read-only filesystem, drops capabilities,
+and caps memory, CPU and process count. No secrets or host directories are mounted.
+The default image command still serves the synthetic HTTP API; the MCP command is
+explicit. There is no HTTP MCP endpoint or public authentication in this checkpoint.
+
+Clients should allow 30 seconds for cold initialization and bound requests. The
+synthetic client enforces a 60-second overall deadline; CI adds a 90-second process
+limit. EOF closes the session, the SDK client owns child-process cleanup, and Compose
+allows five seconds for stop before termination. Tests enforce EOF and rejected-frame
+exit deadlines. A stdio frame exceeding 16 KiB or invalid UTF-8 closes the session
+before parsing; malformed JSON uses SDK protocol error handling. The trusted local
+client must close stdin or terminate an idle process; this is not a public server.
 
 ## Boundaries and failures
 
